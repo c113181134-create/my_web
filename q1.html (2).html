@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CH10～CH12 CSS 獨立實作練習整合版</title>
+  <style>
+    /* 基礎版面設定 */
+    body {
+      font-family: "Microsoft JhengHei", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f6f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+
+    section {
+      background-color: #ffffff;
+      padding: 20px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      border-left: 5px solid #1e3c72;
+      padding-left: 10px;
+      color: #1e3c72;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #2a5298;
+      color: #ffffff;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* 依 CH12 P.12-9 轉場效果修改 */
+    .card {
+      background-color: #fef08a;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      transition: background-color 1.5s 0s, color 1s 0.3s, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      background-color: #16a34a;
+      color: #ffffff;
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+      transition: background-color 2s 0s, color 1.5s 0.5s, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #1e3c72;
+      transition: color 1s 0.3s;
+    }
+
+    .card:hover h3 {
+      color: #ffffff;
+      transition: color 1.5s 0.5s;
+    }
+
+    /* =========================================
+       新增：開啟網頁 5 秒後於右上角跳出圖片（純 CSS 寫法）
+       ========================================= */
+    .corner-popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 180px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      border: 3px solid #ffffff;
+      z-index: 999;
+
+      /* 初始狀態（0～5 秒時隱藏且縮小） */
+      opacity: 0;
+      transform: scale(0.5);
+
+      /* @starting-style 搭配 CH12 transition-delay: 5s，開啟 5 秒後自動平滑跳出 */
+      transition: opacity 0.6s ease 5s, transform 0.6s ease 5s;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @starting-style {
+      .corner-popup {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .card-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 右上角 5 秒後跳出的圖片（請確認副檔名是否為 .jpg 或 .png） -->
+<img src="images.1.jfif" alt="右上角跳出圖片" class="corner-popup">
+
+  <div class="wrapper">
+    <header>
+      <h1>12/11 第10~12課程內容</h1>
+      <p>---背景，版面設計，變形，轉場---</p>
+    </header>
+
+    <section>
+      <h2>網頁設計課程表格</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>場次日期</th>
+            <th>活動主題</th>
+            <th>主講人</th>
+            <th>地點</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12/11（五）</td>
+            <td>CSS 背景</td>
+            <td>老師</td>
+            <td>1204教室</td>
+          </tr>
+          <tr>
+            <td>12/18（五）</td>
+            <td>版面設計</td>
+            <td>老師</td>
+            <td>1204教室</td>
+          </tr>
+          <tr>
+            <td>12/25（五）</td>
+            <td>CSS 做 3D轉場</td>
+            <td>老師</td>
+            <td>1204教室</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>課程互動卡片</h2>
+      <div class="card-container">
+        <div class="card">
+          <h3>作品一：變色方塊</h3>
+          <p>1</p>
+        </div>
+        <div class="card">
+          <h3>作品二：旋轉方塊</h3>
+          <p>2</p>
+        </div>
+        <div class="card">
+          <h3>作品三：放大方塊</h3>
+          <p>3</p>
